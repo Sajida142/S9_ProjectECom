@@ -1,0 +1,75 @@
+/* MAIN CONTAINER */
+.home-container {
+  height: calc(100vh - 70px); /* space for header */
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding-left: 80px;
+}
+
+/* FLOATING STORE CARD */
+.store-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 30px 25px;
+  width: 360px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* TITLE */
+.store-title {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 22px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* CATEGORY LIST */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* CATEGORY CARD */
+
+.category-item {
+  min-height: 140px;          /* ⬅️ MORE SPACE */
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+
+  background-size: cover;
+  background-position: center;
+
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;  /* ⬅️ text at bottom */
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-item:hover {
+  transform: translateX(6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* TEXT */
+.category-item h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.category-item p {
+  margin-top: 6px;
+  font-size: 13px;
+  color:black;
+}
