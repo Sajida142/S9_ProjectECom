@@ -1,12 +1,12 @@
 const animeData = [
-  { id: 1, name: "Naruto Hoodie", price: 60 },
-  { id: 2, name: "One Piece Figure", price: 45 },
-  { id: 3, name: "Attack on Titan Poster", price: 20 },
-  { id: 4, name: "Demon Slayer Katana", price: 80 },
-  { id: 5, name: "Dragon Ball T-Shirt", price: 35 },
-  { id: 6, name: "Jujutsu Kaisen Cap", price: 25 },
-  { id: 7, name: "Tokyo Ghoul Mug", price: 18 },
-  { id: 8, name: "Anime Sticker Pack", price: 10 }
+  { id: 1, name: "Naruto Action Figure", price: 1999, image: "/images/naruto-figure.jpg" },
+  { id: 2, name: "One Piece Luffy Figure", price: 1899, image: "/images/luffy-figure.jpg" },
+  { id: 3, name: "Attack on Titan Poster", price: 499, image: "/images/aot-poster.jpg" },
+  { id: 4, name: "Demon Slayer Katana Replica", price: 2499, image: "/images/katana.jpg" },
+  { id: 5, name: "Anime Hoodie", price: 1499, image: "/images/anime-hoodie.jpg" },
+  { id: 6, name: "Dragon Ball Z Figurine", price: 1799, image: "/images/dbz-figure.jpg" },
+  { id: 7, name: "Anime Keychain Set", price: 299, image: "/images/anime-keychain.jpg" },
+  { id: 8, name: "Anime Backpack", price: 1299, image: "/images/anime-backpack.jpg" }
 ];
 
 export default animeData;

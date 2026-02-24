@@ -8,6 +8,10 @@ const reducer = (state, action) => {
       return [...state, action.item];
     case "REMOVE":
       return state.filter(item => item.id !== action.id);
+
+      case "CLEAR":
+  return [];
+  
     default:
       return state;
   }

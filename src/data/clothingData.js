@@ -1,22 +1,89 @@
 const clothingData = {
   mens: [
-    { id: 1, name: "Denim Jacket", price: 80, image: "https://via.placeholder.com/200" },
-    { id: 2, name: "Casual Shirt", price: 40, image: "https://via.placeholder.com/200" },
-    { id: 3, name: "Slim Fit Jeans", price: 60, image: "https://via.placeholder.com/200" },
-    { id: 4, name: "Winter Hoodie", price: 55, image: "https://via.placeholder.com/200" }
+    {
+      id: 1,
+      name: "Casual Cotton Shirt",
+      price: 799,
+      image: "/images/mens-shirt.jpg"
+    },
+    {
+      id: 2,
+      name: "Slim Fit Denim Jeans",
+      price: 1299,
+      image: "/images/mens-jeans.jpg"
+    },
+    {
+      id: 3,
+      name: "Formal Blazer",
+      price: 2499,
+      image: "/images/mens-blazer.jpg"
+    },
+    {
+      id: 4,
+      name: "Graphic T-Shirt",
+      price: 599,
+      image: "/images/mens-tshirt.jpg"
+    }
   ],
+
   womens: [
-    { id: 5, name: "Floral Dress", price: 70, image: "https://via.placeholder.com/200" },
-    { id: 6, name: "Crop Top", price: 35, image: "https://via.placeholder.com/200" },
-    { id: 7, name: "High Waist Jeans", price: 65, image: "https://via.placeholder.com/200" },
-    { id: 8, name: "Cardigan Sweater", price: 50, image: "https://via.placeholder.com/200" }
+    {
+      id: 5,
+      name: "Summer Floral Dress",
+      price: 1499,
+      image: "/images/womens-dress.jpg"
+    },
+    {
+      id: 6,
+      name: "High Waist Jeans",
+      price: 1399,
+      image: "/images/womens-jeans.jpg"
+    },
+    {
+      id: 7,
+      name: "Elegant Kurti",
+      price: 899,
+      image: "/images/womens-kurti.jpg"
+    },
+    {
+      id: 8,
+      name: "Stylish Top",
+      price: 699,
+      image: "/images/womens-top.jpg"
+    }
   ],
+
   accessories: [
-    { id: 9, name: "Leather Belt", price: 25, image: "https://via.placeholder.com/200" },
-    { id: 10, name: "Sunglasses", price: 30, image: "https://via.placeholder.com/200" },
-    { id: 11, name: "Wrist Watch", price: 120, image: "https://via.placeholder.com/200" },
-    { id: 12, name: "Necklace", price: 45, image: "https://via.placeholder.com/200" },
-    { id: 13, name: "Handbag", price: 90, image: "https://via.placeholder.com/200" }
+    {
+      id: 9,
+      name: "Leather Handbag",
+      price: 999,
+      image: "/images/handbag.jpg"
+    },
+    {
+      id: 10,
+      name: "Analog Watch",
+      price: 1799,
+      image: "/images/watch.jpg"
+    },
+    {
+      id: 11,
+      name: "Sunglasses",
+      price: 499,
+      image: "/images/sunglasses.jpg"
+    },
+    {
+      id: 12,
+      name: "Wallet",
+      price: 599,
+      image: "/images/wallet.jpg"
+    },
+    {
+      id: 13,
+      name: "Fashion Belt",
+      price: 399,
+      image: "/images/belt.jpg"
+    }
   ]
 };
 

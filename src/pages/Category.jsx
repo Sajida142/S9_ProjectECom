@@ -1,84 +1,77 @@
 import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import ProductCard from "../components/ProductCard";
+import { useState } from "react";
 
-import {
-  getInterior,
-  getFashion,
-  getBooks,
-  getAnime
-} from "../api/productsApi";
+import clothingData from "../data/clothingData";
+import interiorData from "../data/interiorData";
+import booksData from "../data/booksData";
+import animeData from "../data/animeData";
+
+import ProductCard from "../components/ProductCard";
 
 function Category() {
   const { type } = useParams();
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
 
-  useEffect(() => {
-    setLoading(true);
+  let products = [];
 
-    if (type === "interior") {
-      getInterior().then(res => {
-        setProducts(res.data);
-        setLoading(false);
-      });
-    }
+  if (type === "fashion") {
+    products = [
+      ...clothingData.mens,
+      ...clothingData.womens,
+      ...clothingData.accessories
+    ];
+  }
 
-    else if (type === "fashion") {
-      getFashion().then(res => {
-        setProducts(res.data);
-        setLoading(false);
-      });
-    }
+  if (type === "interior") {
+    products = [
+      ...interiorData.interior,
+      ...interiorData.furniture
+    ];
+  }
 
-    else if (type === "anime") {   // ✅ lowercase
-      getAnime().then(res => {
-        const animeProducts = res.data.data.map((a) => ({
-          id: a.mal_id,
-          title: a.title,
-          price: 499, // fake price since anime API has no price
-          image: a.images.jpg.image_url
-        }));
+  if (type === "books") {
+    products = booksData;
+  }
 
-        setProducts(animeProducts);
-        setLoading(false);
-      });
-    }
+  if (type === "anime") {
+    products = animeData;
+  }
 
-    else if (type === "books") {
-      getBooks().then(res => {
-        const books = res.data.items.map((b, i) => ({
-          id: i,
-          title: b.volumeInfo.title,
-          price: 299,
-          image: b.volumeInfo.imageLinks?.thumbnail,
-        }));
-
-        setProducts(books);
-        setLoading(false);
-      });
-    }
-
-  }, [type]);
+  const filtered = products.filter(product =>
+    product.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <div className="container mt-3">
-      <CategoryTabs />
+    <div style={{ padding: "30px" }}>
+      <input
+        type="text"
+        placeholder="Search products..."
+        style={styles.search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
 
-      {loading ? (
-        <div className="text-center mt-4">Loading products...</div>
-      ) : (
-        <div className="d-flex flex-wrap justify-content-center">
-          {products.map(product => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
-          ))}
-        </div>
-      )}
+      <div style={styles.grid}>
+        {filtered.map(product => (
+          <ProductCard key={`${type}-${product.id}`} product={product} />
+        ))}
+      </div>
     </div>
   );
 }
+
+const styles = {
+  search: {
+    padding: "10px",
+    width: "300px",
+    marginBottom: "20px",
+    borderRadius: "8px",
+    border: "1px solid #ccc"
+  },
+  grid: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "20px"
+  }
+};
 
 export default Category;
